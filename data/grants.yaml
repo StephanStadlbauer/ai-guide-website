@@ -1,6 +1,7 @@
 # Grants of grant period 1 of COST Action CA25157 AI-GUIDE, rendered on /grants/ by
-# layouts/grants/single.html. Written by josterri/cost-gac/tools/grants_gp1_page.py --hugo
-# from the texts of https://digital-ai-finance.github.io/ai-guide-grants/; edit there until that address redirects here.
+# layouts/grants/single.html. The Grant Awarding Coordinator regenerates this file from
+# the texts of https://digital-ai-finance.github.io/ai-guide-grants/, so a change made here is overwritten;
+# changes go to the Grant Awarding Coordinator (data/action.yaml).
 updated: "27 November 2026"
 about: "Active members of the AI-GUIDE Working Groups can apply for two grant types. A Short-Term Scientific Mission (STSM) is a research visit to a host institution in another country. A Virtual Mobility grant (VMG) is for online collaboration with AI-GUIDE participants. Some grants are for topics set by a Working Group, and the others are open to any WG topic. Applications are made in e-COST, in three calls in 2027."
 apply_url: "https://e-services.cost.eu/activity/grants/add"
