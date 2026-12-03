@@ -7,8 +7,8 @@ Standalone static website for **COST Action CA25157 (AI-GUIDE)** (*Generative AI
 ## Structure
 
 - `hugo.toml` — site configuration, navigation menus, COST/EU funding acknowledgement
-- `content/` — Markdown pages (`_index.md`, `about.md`, `working-groups.md`, `events/`, `hub.md`, `news/`, `join.md`, `imprint.md`, `privacy.md`)
-- `data/` — structured YAML (`action.yaml`, `working_groups.yaml`)
+- `content/` — Markdown pages (`_index.md`, `about.md`, `working-groups.md`, `grants.md`, `events/`, `hub.md`, `news/`, `join.md`, `imprint.md`, `privacy.md`)
+- `data/` — structured YAML (`action.yaml`, `working_groups.yaml`, `grants.yaml`)
 - `layouts/` & `assets/` — custom theme templates and CSS (no external JS/CDN dependencies, self-hosted fonts)
 - `static/` — official COST & EU emblems, SVG marks, self-hosted fonts
 - `docs/hugo-pages.yml` — ready-to-enable GitHub Pages workflow (Hugo `0.166.0`)

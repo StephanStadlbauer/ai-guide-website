@@ -1,0 +1,99 @@
+{{ define "main" }}
+{{- /* Grants of grant period 1. Texts from data/grants.yaml; Working Group leaders from
+       data/working_groups.yaml; the Grant Awarding contact from data/action.yaml. */ -}}
+{{- $g := hugo.Data.grants }}
+<div class="wrap">
+  <header class="page-hero">
+    {{- with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ $g.about }}</p>
+    <div class="actions">
+      <a class="btn" href="{{ $g.apply_url }}">Apply in e-COST</a>
+      <a class="btn secondary" href="#apply">How to apply</a>
+      <a class="btn secondary" href="#contacts">Contacts</a>
+      <a class="btn secondary" href="{{ partial "url.html" $g.pdf }}">PDF</a>
+    </div>
+  </header>
+
+  <section class="figures" aria-label="Grant period 1 in figures">
+    {{- range $g.figures }}
+    <div class="card"><p class="figure-n">{{ .big }}</p><p class="muted">{{ .cap }}</p></div>
+    {{- end }}
+  </section>
+
+  <section id="topics">
+    <h2>{{ $g.topics.heading }}</h2>
+    <div class="grid-2">
+      {{- range $g.topics.columns }}
+      <div class="grant-col">
+        <p class="num">{{ .band }}</p>
+        <article class="card">
+          <h3>{{ .kind }}</h3>
+          <p class="muted">{{ .kind_line }}</p>
+          {{- range .items }}
+          <div class="topic">
+            <p class="num">{{ .wg }} · {{ .meta }}</p>
+            <p>{{ .text }}</p>
+            {{- with .detail }}<p class="small">{{ . }}</p>{{ end }}
+          </div>
+          {{- end }}
+        </article>
+        <div class="note">
+          <p class="num">Call planning</p>
+          <dl class="plan">
+            {{- range .plan }}<dt>{{ .date }}</dt><dd>{{ .text }}</dd>{{ end }}
+          </dl>
+          {{- range .notes }}<p class="small">{{ . }}</p>{{ end }}
+        </div>
+      </div>
+      {{- end }}
+    </div>
+  </section>
+
+  <section id="timeline">
+    <h2>Timeline</h2>
+    <div class="grid-3">
+      {{- range $i, $c := $g.calls }}
+      <article class="card">
+        <p class="num">Call {{ add $i 1 }} · 23:59 Brussels</p>
+        <h3>{{ $c.deadline }}</h3>
+        <p class="muted">Decision by {{ $c.decision }}</p>
+      </article>
+      {{- end }}
+    </div>
+    <p class="small after-grid">{{ $g.calls_note }}</p>
+  </section>
+
+  <section id="apply">
+    <h2>How to apply</h2>
+    {{ partial "steps.html" $g.steps }}
+    <div class="note">{{ $g.advance }}</div>
+  </section>
+
+  <section id="who">
+    <h2>Who can apply</h2>
+    <ul class="prose">
+      {{- range $g.who }}
+      <li>{{ . | markdownify }}</li>
+      {{- end }}
+    </ul>
+  </section>
+
+  <section id="contacts">
+    <h2>Questions on content</h2>
+    <p class="prose">{{ $g.content_q }}</p>
+    <div class="grid-3">
+      {{- range hugo.Data.working_groups.groups }}
+      <article class="card">
+        <p class="num">WG{{ .number }}</p>
+        <h3><a href="{{ partial "url.html" (printf "working-groups/#wg%d" .number) }}">{{ .title }}</a></h3>
+        <p class="muted">{{ .leader }}, {{ .leader_affiliation }}<br><span class="mail">{{ .leader_email }}</span></p>
+      </article>
+      {{- end }}
+    </div>
+    {{- range first 1 (where hugo.Data.action.leadership "role" "Grant Awarding") }}
+    <div class="note">{{ $g.gac_q }}, {{ .name }}, {{ .email }}.</div>
+    {{- end }}
+  </section>
+</div>
+{{ end }}
