@@ -20,9 +20,11 @@
     <div class="card"><p class="figure-n">{{ .big }}</p><p class="muted">{{ .cap }}</p></div>
     {{- end }}
   </section>
+</div>
 
-  <section id="topics">
-    <h2>{{ $g.topics.heading }}</h2>
+<section id="topics">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ $g.topics.heading }}</h2></div>
     <div class="grid-2">
       {{- range $g.topics.columns }}
       <div class="grant-col">
@@ -34,7 +36,7 @@
           <div class="topic">
             <p class="num">{{ .wg }} · {{ .meta }}</p>
             <p>{{ .text }}</p>
-            {{- with .detail }}<p class="small">{{ . }}</p>{{ end }}
+            {{- with .detail }}<p class="muted detail">{{ . }}</p>{{ end }}
           </div>
           {{- end }}
         </article>
@@ -48,10 +50,12 @@
       </div>
       {{- end }}
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="timeline">
-    <h2>Timeline</h2>
+<section id="timeline">
+  <div class="wrap">
+    <div class="section-head"><h2>Timeline</h2></div>
     <div class="grid-3">
       {{- range $i, $c := $g.calls }}
       <article class="card">
@@ -61,27 +65,35 @@
       </article>
       {{- end }}
     </div>
-    <p class="small after-grid">{{ $g.calls_note }}</p>
-  </section>
+    <p class="small after-grid prose">{{ $g.calls_note }}</p>
+  </div>
+</section>
 
-  <section id="apply">
-    <h2>How to apply</h2>
+<section id="apply">
+  <div class="wrap">
+    <div class="section-head"><h2>How to apply</h2></div>
     {{ partial "steps.html" $g.steps }}
     <div class="note">{{ $g.advance }}</div>
-  </section>
+  </div>
+</section>
 
-  <section id="who">
-    <h2>Who can apply</h2>
+<section id="who">
+  <div class="wrap">
+    <div class="section-head"><h2>Who can apply</h2></div>
     <ul class="prose">
       {{- range $g.who }}
       <li>{{ . | markdownify }}</li>
       {{- end }}
     </ul>
-  </section>
+  </div>
+</section>
 
-  <section id="contacts">
-    <h2>Questions on content</h2>
-    <p class="prose">{{ $g.content_q }}</p>
+<section id="contacts">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Questions on content</h2>
+      <p class="muted">{{ $g.content_q }}</p>
+    </div>
     <div class="grid-3">
       {{- range hugo.Data.working_groups.groups }}
       <article class="card">
@@ -94,6 +106,6 @@
     {{- range first 1 (where hugo.Data.action.leadership "role" "Grant Awarding") }}
     <div class="note">{{ $g.gac_q }}, {{ .name }}, {{ .email }}.</div>
     {{- end }}
-  </section>
-</div>
+  </div>
+</section>
 {{ end }}
