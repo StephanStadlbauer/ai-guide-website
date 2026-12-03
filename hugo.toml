@@ -1,0 +1,65 @@
+baseURL = "http://localhost:8080/"
+title = "AI-GUIDE"
+disableKinds = ["taxonomy", "term", "rss"]
+enableRobotsTXT = true
+
+[params]
+  tagline = "COST Action CA25157"
+  description = "AI-GUIDE is a COST Action on the governance, use and impact of generative AI in the European research and innovation ecosystem, 2026–2030."
+  # Shown as a banner on every page. Set to "" at launch.
+  draft_notice = "Draft for internal review · not a public launch"
+  # true = noindex meta + robots.txt disallow. Set to false at launch.
+  noindex = true
+
+  [params.cta]
+    label = "Join a Working Group"
+    url = "/join/"
+
+  [params.cost_ack]
+    text = "This publication is based upon work from COST Action CA25157 (AI-GUIDE), supported by COST (European Cooperation in Science and Technology)."
+    boilerplate = "COST (European Cooperation in Science and Technology) is a funding agency for research and innovation networks. Our Actions help connect research initiatives across Europe and enable scientists to grow their ideas by sharing them with their peers. This boosts their research, career and innovation."
+    # Official COST logotype (A) and EU emblem + "Funded by the European Union" (B).
+    # Both are from the COST / Horizon Europe logo packages. Do not redraw them.
+    logo = "img/cost-logo.png"
+    alt = "COST — European Cooperation in Science and Technology"
+    eu_logo = "img/eu-funded.png"
+    eu_alt = "Funded by the European Union"
+    url = "https://www.cost.eu"
+
+[menus]
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 10
+  [[menus.main]]
+    name = "Working Groups"
+    pageRef = "/working-groups"
+    weight = 20
+  [[menus.main]]
+    name = "Events"
+    pageRef = "/events"
+    weight = 30
+  [[menus.main]]
+    name = "Knowledge Hub"
+    pageRef = "/hub"
+    weight = 40
+
+  [[menus.footer]]
+    name = "News"
+    pageRef = "/news"
+    weight = 10
+  [[menus.footer]]
+    name = "Design"
+    pageRef = "/design"
+    weight = 20
+  [[menus.footer]]
+    name = "Imprint"
+    pageRef = "/imprint"
+    weight = 30
+  [[menus.footer]]
+    name = "Privacy"
+    pageRef = "/privacy"
+    weight = 40
+
+[markup.goldmark.renderer]
+  unsafe = false

@@ -1,0 +1,15 @@
+<header class="page-hero">
+  {{- with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+  <h1>{{ .Title }}</h1>
+  {{- if .Params.entry }}
+  <p class="meta">
+    {{- if eq .Params.entry "event" }}
+      {{- with .Params.event_date }}{{ time.Format "2 January 2006" . }}{{ end }}
+      {{- with .Params.location }} · {{ . }}{{ end }}
+    {{- else }}
+      {{- .Date | time.Format "2 January 2006" }}
+    {{- end }}
+  </p>
+  {{- end }}
+  {{- with .Params.lede }}<p class="lede">{{ . }}</p>{{ end }}
+</header>

@@ -1,0 +1,50 @@
+# Single source for Working Group names and leaders. Used on the homepage and /working-groups/.
+groups:
+  - number: 1
+    short: Policy & harmonisation
+    title: Policy landscape, governance and harmonisation
+    leader: Dr Hiwa Målen
+    leader_email: hiwa.malen@uib.no
+    leader_affiliation: University of Bergen, Norway
+    summary: Map what already exists, and where rules contradict.
+    description: Maps institutional, national and European rules on generative AI in research, shows where they conflict, and identifies where a shared minimum is realistic.
+  - number: 2
+    short: Living guidelines
+    title: Living Guidelines and Knowledge Hub
+    leader: Dr Agnieszka Żyra
+    leader_email: agnieszka.zyra@pk.edu.pl
+    leader_affiliation: Cracow University of Technology, Poland
+    summary: Guidance that is revised as the technology and the law move.
+    description: Translates the EU AI Act, ERA principles and research-integrity standards into practical guidance, and leads the editorial side of the Knowledge Hub.
+  - number: 3
+    short: Repository & Safe Labs
+    title: Repository and Safe-Lab Network
+    leader: Stephan Stadlbauer
+    leader_email: sstadlbauer@aithyra.at
+    leader_affiliation: AITHYRA, Austria
+    summary: A curated repository of tools and use cases, and a network of sandboxes.
+    description: Builds the repository of validated tools and use cases and connects institutional Safe Labs and sandboxes where groups can experiment with generative AI under clear conditions.
+  - number: 4
+    short: Foresight & impact
+    title: Emerging Topics, Foresight and Impact Assessment
+    leader: Dr Youyou Wu
+    leader_email: youyou.wu@ucl.ac.uk
+    leader_affiliation: University College London, United Kingdom
+    summary: What is coming next, and what it changes for research.
+    description: Tracks emerging developments and assesses their effect on research quality, integrity and inclusiveness.
+  - number: 5
+    short: Engagement
+    title: Stakeholder Engagement and Dissemination
+    leader: Dr Gian Maria Greco
+    leader_email: gianmaria.greco@mariecuriealumni.eu
+    leader_affiliation: Marie Curie Alumni Association, Belgium
+    summary: Reaching the people who will use the guidance.
+    description: Engages researchers, research managers, funders, publishers and policymakers, and disseminates the Action's results.
+  - number: 6
+    short: Training & capacity
+    title: Training and Capacity Building
+    leader: Dr Rita Gil Mata
+    leader_email: rita@fscience.eu
+    leader_affiliation: FUNDamentally SCIENCE, Portugal
+    summary: Literacy and skills across career stages and countries.
+    description: Runs training schools, short-term scientific missions, virtual mobility grants and peer-learning clinics.

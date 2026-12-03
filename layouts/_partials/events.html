@@ -1,0 +1,15 @@
+{{- /* Input: page collection. Returns dict "upcoming" (soonest first) and "past" (latest first), comparing event_date with the build date. */ -}}
+{{- $today := now.Format "2006-01-02" -}}
+{{- $up := slice -}}
+{{- $past := slice -}}
+{{- range . -}}
+  {{- $d := (time.AsTime (.Params.event_date | default .Date)).Format "2006-01-02" -}}
+  {{- if ge $d $today -}}
+    {{- $up = $up | append . -}}
+  {{- else -}}
+    {{- $past = $past | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $up = sort $up "Params.event_date" "asc" -}}
+{{- $past = sort $past "Params.event_date" "desc" -}}
+{{- return (dict "upcoming" $up "past" $past) -}}

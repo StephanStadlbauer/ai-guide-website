@@ -1,0 +1,48 @@
+{{ define "main" }}
+<div class="wrap">
+  {{- partial "page-hero.html" . }}
+
+  {{- if .Params.show_facts }}
+  <section class="split">
+    <div class="prose">{{ .Content }}</div>
+    {{- partial "facts.html" . }}
+  </section>
+  {{- else }}
+    {{- with .Content }}
+  <section class="prose">{{ . }}</section>
+    {{- end }}
+  {{- end }}
+
+  {{- if .Params.show_working_groups }}
+  <section>{{ partial "working-groups.html" (dict "long" true) }}</section>
+  {{- end }}
+
+  {{- with .Params.steps }}
+  <section>{{ partial "steps.html" . }}</section>
+  {{- end }}
+
+  {{- with .Params.cards }}
+  <section class="grid-3">
+    {{- range . }}
+    <article class="card">
+      <p class="num">{{ .tag }}</p>
+      <h3>{{ .title }}</h3>
+      <p class="muted">{{ .text }}</p>
+    </article>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  {{- with .Params.note }}
+  <div class="note">{{ . | markdownify }}</div>
+  {{- end }}
+
+  {{- with .Params.cta }}
+  <p class="cta"><a class="btn" href="{{ partial "url.html" .url }}">{{ .label }}</a></p>
+  {{- end }}
+
+  {{- if and .Params.entry (ne .Params.entry "page") }}
+  <p class="back"><a href="{{ .CurrentSection.RelPermalink }}">← All {{ .CurrentSection.LinkTitle | lower }}</a></p>
+  {{- end }}
+</div>
+{{ end }}

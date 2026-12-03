@@ -1,0 +1,26 @@
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }} home">
+      <img src="{{ "img/mark.svg" | relURL }}" alt="" width="36" height="36">
+      <span class="brand-text">
+        <strong>{{ site.Title }}</strong>
+        <span>{{ hugo.Data.action.code }}</span>
+      </span>
+    </a>
+    <nav aria-label="Main">
+      {{- $current := . }}
+      {{- range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+      {{- range sort (where site.RegularPages "Params.navigation.show_in_top_menu" true) "Params.navigation.top_menu_order" }}
+      <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $current.RelPermalink }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+      {{- end }}
+      {{- range site.Menus.footer }}
+      <a href="{{ .URL }}"{{ if or ($current.IsMenuCurrent "footer" .) ($current.HasMenuCurrent "footer" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+      {{- with site.Params.cta }}
+      <a class="btn" href="{{ partial "url.html" .url }}">{{ .label }}</a>
+      {{- end }}
+    </nav>
+  </div>
+</header>

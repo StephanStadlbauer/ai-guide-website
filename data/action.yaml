@@ -1,0 +1,38 @@
+# Facts about the Action. Source of record: https://www.cost.eu/actions/CA25157/
+# Checked against cost.eu on 23 September 2026. Re-check before launch.
+code: CA25157
+name: AI-GUIDE
+formal_name: AI-Governance, Use, and Impact for a Dynamic European R&I Ecosystem
+mou: "071/26"
+approved: 19 May 2026
+start: 8 September 2026
+end: 7 September 2030
+mc_countries: 33
+cost_url: https://www.cost.eu/actions/CA25157/
+contact_email: iris.uribesalgo@eu-life.eu
+leadership:
+  - role: Action Chair
+    name: Dr Iris Uribesalgo Micas
+    email: iris.uribesalgo@eu-life.eu
+  - role: Action Vice-Chair
+    name: Dr Ellen Schenk
+    email: info@dreamsfundingconsultancy.eu
+  - role: Science Communication
+    name: Dr Polat Göktaş
+    email: polat.goktas@sabanciuniv.edu
+  - role: Grant Awarding
+    name: Prof Jörg Osterrieder
+    email: joerg.osterrieder@fhgr.ch
+  - role: Grant Holder Scientific Representative
+    name: Dr Jonas Krebs
+    email: jonas.krebs@crg.eu
+  - role: Grant Holder Manager
+    name: Daniel Scavello Mochi
+    email: daniel.scavello@crg.eu
+cost_staff:
+  - role: Science Officer
+    name: Dr Mickael Pero
+    email: mickael.pero@cost.eu
+  - role: Administrative Officer
+    name: Ms Carmencita Malimban
+    email: carmencita.malimban@cost.eu

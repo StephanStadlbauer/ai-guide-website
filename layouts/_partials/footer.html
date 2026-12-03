@@ -1,0 +1,60 @@
+{{- $a := hugo.Data.action }}
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <p class="foot-name">{{ site.Title }}</p>
+      <p>{{ $a.formal_name }}. COST Action {{ $a.code }}, {{ $a.start }} – {{ $a.end }}.</p>
+      <p><a href="{{ $a.cost_url }}">Action page on cost.eu</a></p>
+    </div>
+    <div>
+      <p class="meta">Leadership</p>
+      <ul class="plain">
+        {{- range $a.leadership }}
+        <li>{{ .role }} · {{ if .email }}<a href="mailto:{{ .email }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</li>
+        {{- end }}
+      </ul>
+    </div>
+    <div>
+      <p class="meta">Pages</p>
+      <ul class="plain">
+        {{- range site.Menus.main }}
+        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{- end }}
+        {{- with site.Params.cta }}
+        <li><a href="{{ partial "url.html" .url }}">{{ .label }}</a></li>
+        {{- end }}
+      </ul>
+      {{- $more := slice }}
+      {{- range site.Menus.footer }}{{ $more = $more | append (dict "name" .Name "url" .URL) }}{{ end }}
+      {{- range sort (where site.RegularPages "Params.navigation.show_in_footer_menu" true) "Params.navigation.footer_menu_order" }}{{ $more = $more | append (dict "name" .LinkTitle "url" .RelPermalink) }}{{ end }}
+      {{- with $more }}
+      <p class="meta more-head">More</p>
+      <ul class="plain">
+        {{- range . }}
+        <li><a href="{{ .url }}">{{ .name }}</a></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </div>
+  </div>
+  <div class="wrap ack">
+    {{- with site.Params.cost_ack }}
+      <div class="ack-logos">
+        {{- if .logo }}
+        <a href="{{ .url }}"><img class="ack-logo" src="{{ .logo | relURL }}" alt="{{ .alt }}"></a>
+        {{- end }}
+        {{- if .eu_logo }}
+        <img class="ack-logo" src="{{ .eu_logo | relURL }}" alt="{{ .eu_alt }}">
+        {{- end }}
+        {{- if and (not .logo) (not .eu_logo) }}
+        <span class="ack-placeholder">Official COST / EU logo lockup — add from the COST logo package</span>
+        {{- end }}
+      </div>
+      <div class="ack-text">
+        <p>{{ .text }}</p>
+        {{- with .boilerplate }}<p>{{ . }}</p>{{ end }}
+        <p><a href="{{ .url }}">{{ .url }}</a></p>
+      </div>
+    {{- end }}
+  </div>
+</footer>

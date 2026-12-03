@@ -1,0 +1,109 @@
+{{ define "main" }}
+{{- $p := .Params }}
+<div class="wrap hero">
+  <div>
+    <p class="eyebrow">{{ $p.hero.eyebrow }}</p>
+    <h1>{{ $p.hero.headline }}</h1>
+    <p class="lede">{{ $p.hero.lede }}</p>
+    <div class="actions">
+      {{- range $i, $b := $p.hero.buttons }}
+      <a class="btn{{ if $i }} secondary{{ end }}" href="{{ partial "url.html" $b.url }}">{{ $b.label }}</a>
+      {{- end }}
+    </div>
+  </div>
+  <div class="hero-panel">
+    <img class="mark-lg" src="{{ "img/mark.svg" | relURL }}" alt="" width="96" height="96">
+    <div>
+      <p class="meta">{{ $p.hero.panel_label }}</p>
+      <p class="hero-line">{{ $p.hero.panel_line }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <ul class="trust" aria-label="Key outputs">
+    {{- range $p.highlights }}<li>{{ . }}</li>{{ end }}
+  </ul>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{{ $p.gap.eyebrow }}</p>
+        <h2>{{ $p.gap.heading }}</h2>
+      </div>
+    </div>
+    <div class="grid-3">
+      {{- range $p.gap.items }}
+      <article class="card">
+        <h3>{{ .title }}</h3>
+        <p class="muted">{{ .text }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{{ $p.outputs.eyebrow }}</p>
+        <h2>{{ $p.outputs.heading }}</h2>
+      </div>
+      <p class="muted">{{ $p.outputs.intro }}</p>
+    </div>
+    <div class="grid-2">
+      {{- range $p.outputs.items }}
+      <article class="card">
+        <p class="num">{{ .tag }}</p>
+        <h3>{{ .title }}</h3>
+        <p class="muted">{{ .text }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{{ $p.groups.eyebrow }}</p>
+        <h2>{{ $p.groups.heading }}</h2>
+      </div>
+      <a href="{{ "/working-groups/" | relURL }}">{{ $p.groups.link_label }}</a>
+    </div>
+    {{- partial "working-groups.html" (dict "long" false) }}
+  </div>
+</section>
+
+{{- $ev := partial "events.html" (where site.RegularPages "Section" "events") }}
+{{- with first 1 $ev.upcoming }}
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Next event</p>
+    {{- range . }}
+    <article class="card">
+      <p class="num">{{ time.Format "2 January 2006" .Params.event_date }}{{ with .Params.location }} · {{ . }}{{ end }}</p>
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p class="muted">{{ .Description }}</p>
+    </article>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+<section>
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">{{ $p.join.eyebrow }}</p>
+      <h2>{{ $p.join.heading }}</h2>
+      <p class="muted">{{ $p.join.text }}</p>
+      <p><a class="btn" href="{{ "/join/" | relURL }}">How to join</a></p>
+    </div>
+    {{- partial "steps.html" $p.join.steps }}
+  </div>
+</section>
+{{ end }}

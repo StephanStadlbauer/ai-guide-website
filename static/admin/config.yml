@@ -1,0 +1,290 @@
+# Decap CMS configuration — single source for both editing modes.
+#   Local:  docker compose --profile edit up    → http://localhost:1313/admin/
+#   Hosted: docker compose --profile editor up  → the `editor` service rewrites the
+#           backend/site URLs at start-up and puts HTTP Basic Auth in front.
+# The `proxy` backend talks to decap-server, which writes Markdown/YAML into ./site.
+# For a no-file-write setup, switch to the `gitlab` backend (see Decap docs).
+
+backend:
+  name: proxy
+  proxy_url: http://localhost:8081/api/v1
+  branch: main
+local_backend: true
+
+site_url: http://localhost:1313
+display_url: http://localhost:1313
+media_folder: static/img
+public_folder: /img
+publish_mode: simple
+
+collections:
+  - name: pages
+    label: Pages
+    editor: { preview: false }
+    files:
+      - name: home
+        label: Homepage
+        file: content/_index.md
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: description, label: Meta description, widget: text }
+          - name: hero
+            label: Hero
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headline, label: Headline, widget: string }
+              - { name: lede, label: Lede, widget: text }
+              - name: buttons
+                label: Buttons
+                widget: list
+                max: 2
+                fields:
+                  - { name: label, label: Label, widget: string }
+                  - { name: url, label: URL, widget: string }
+              - { name: panel_label, label: Panel label, widget: string }
+              - { name: panel_line, label: Panel line, widget: string }
+          - { name: highlights, label: Highlight row, widget: list, field: { name: item, label: Item, widget: string } }
+          - name: gap
+            label: "Section: why this Action"
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: heading, label: Heading, widget: string }
+              - name: items
+                label: Items
+                widget: list
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+          - name: outputs
+            label: "Section: what we are building"
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: string }
+              - name: items
+                label: Items
+                widget: list
+                fields:
+                  - { name: tag, label: Tag, widget: string }
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+          - name: groups
+            label: "Section: Working Groups (content comes from Working Groups data)"
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: heading, label: Heading, widget: string }
+              - { name: link_label, label: Link label, widget: string }
+          - name: join
+            label: "Section: take part"
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: heading, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+              - name: steps
+                label: Steps
+                widget: list
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+
+      - name: about
+        label: About
+        file: content/about.md
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: linktitle, label: Menu title, widget: string }
+          - { name: description, label: Meta description, widget: text }
+          - { name: eyebrow, label: Eyebrow, widget: string }
+          - { name: lede, label: Lede, widget: text }
+          - { name: show_facts, label: Show facts box, widget: boolean, default: true }
+          - { name: body, label: Body, widget: markdown }
+
+      - name: join
+        label: Join
+        file: content/join.md
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: linktitle, label: Menu title, widget: string }
+          - { name: description, label: Meta description, widget: text }
+          - { name: eyebrow, label: Eyebrow, widget: string }
+          - { name: lede, label: Lede, widget: text }
+          - name: steps
+            label: Steps
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+          - { name: note, label: Note (markdown), widget: text, required: false }
+          - name: cta
+            label: Button
+            widget: object
+            required: false
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: url, label: URL, widget: string }
+
+      - name: hub
+        label: Knowledge Hub
+        file: content/hub.md
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: description, label: Meta description, widget: text }
+          - { name: eyebrow, label: Eyebrow, widget: string }
+          - { name: lede, label: Lede, widget: text }
+          - name: cards
+            label: Cards
+            widget: list
+            fields:
+              - { name: tag, label: Tag, widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+          - { name: note, label: Note (markdown), widget: text, required: false }
+          - { name: body, label: Body, widget: markdown, required: false }
+
+      - name: imprint
+        label: Imprint
+        file: content/imprint.md
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: description, label: Meta description, widget: text }
+          - { name: eyebrow, label: Eyebrow, widget: string }
+          - { name: body, label: Body, widget: markdown }
+
+      - name: privacy
+        label: Privacy
+        file: content/privacy.md
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: description, label: Meta description, widget: text }
+          - { name: eyebrow, label: Eyebrow, widget: string }
+          - { name: body, label: Body, widget: markdown }
+
+  - name: extra_pages
+    label: Extra pages
+    label_singular: Page
+    folder: content/pages
+    create: true
+    slug: "{{slug}}"
+    filter: { field: entry, value: page }
+    editor: { preview: false }
+    fields:
+      - { name: entry, widget: hidden, default: page }
+      - { name: title, label: Title, widget: string }
+      - { name: linktitle, label: Menu title (short), widget: string, required: false, hint: "Used in navigation menus; falls back to the title." }
+      - { name: description, label: Meta description, widget: text }
+      - { name: eyebrow, label: Eyebrow, widget: string }
+      - { name: lede, label: Lede, widget: text }
+      - { name: body, label: Body, widget: markdown }
+      - name: steps
+        label: Steps (optional)
+        widget: list
+        required: false
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: text, label: Text, widget: text }
+      - name: cta
+        label: Button (optional)
+        widget: object
+        required: false
+        fields:
+          - { name: label, label: Label, widget: string }
+          - { name: url, label: URL, widget: string }
+      - name: navigation
+        label: Navigation
+        widget: object
+        required: false
+        hint: "Where this page appears. Order numbers sort the extra pages; lower comes first."
+        fields:
+          - { name: show_in_top_menu, label: Show in the top menu, widget: boolean, default: false, required: false }
+          - { name: top_menu_order, label: Top menu order, widget: number, value_type: int, default: 50, required: false }
+          - { name: show_in_footer_menu, label: Show in the footer menu, widget: boolean, default: false, required: false }
+          - { name: footer_menu_order, label: Footer menu order, widget: number, value_type: int, default: 50, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: false }
+
+  - name: news
+    label: News
+    label_singular: News item
+    folder: content/news
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    filter: { field: entry, value: news }
+    editor: { preview: false }
+    fields:
+      - { name: entry, widget: hidden, default: news }
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ" }
+      - { name: description, label: Summary, widget: text }
+      - { name: draft, label: Draft, widget: boolean, default: true }
+      - { name: body, label: Body, widget: markdown }
+
+  - name: events
+    label: Events
+    label_singular: Event
+    folder: content/events
+    create: true
+    slug: "{{slug}}"
+    filter: { field: entry, value: event }
+    editor: { preview: false }
+    fields:
+      - { name: entry, widget: hidden, default: event }
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Published, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ" }
+      - { name: event_date, label: Event date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { name: location, label: Location, widget: string }
+      - { name: description, label: Summary, widget: text }
+      - { name: draft, label: Draft, widget: boolean, default: true }
+      - { name: body, label: Body, widget: markdown }
+
+  - name: data
+    label: Action data
+    editor: { preview: false }
+    files:
+      - name: action
+        label: Action facts and leadership
+        file: data/action.yaml
+        fields:
+          - { name: code, label: Code, widget: string }
+          - { name: name, label: Short name, widget: string }
+          - { name: formal_name, label: Formal name, widget: string }
+          - { name: mou, label: MoU, widget: string }
+          - { name: approved, label: Approved, widget: string }
+          - { name: start, label: Start, widget: string }
+          - { name: end, label: End, widget: string }
+          - { name: mc_countries, label: Countries in the Management Committee, widget: number }
+          - { name: cost_url, label: COST page URL, widget: string }
+          - { name: contact_email, label: Contact email, widget: string }
+          - name: leadership
+            label: Leadership
+            widget: list
+            fields:
+              - { name: role, label: Role, widget: string }
+              - { name: name, label: Name, widget: string }
+              - { name: email, label: Email, widget: string, required: false }
+          - name: cost_staff
+            label: COST staff
+            widget: list
+            fields:
+              - { name: role, label: Role, widget: string }
+              - { name: name, label: Name, widget: string }
+              - { name: email, label: Email, widget: string, required: false }
+      - name: working_groups
+        label: Working Groups
+        file: data/working_groups.yaml
+        fields:
+          - name: groups
+            label: Groups
+            widget: list
+            fields:
+              - { name: number, label: Number, widget: number }
+              - { name: short, label: Short title, widget: string }
+              - { name: title, label: Full title, widget: string }
+              - { name: leader, label: Leader, widget: string }
+              - { name: leader_email, label: Leader email, widget: string, required: false }
+              - { name: leader_affiliation, label: Leader affiliation, widget: string, required: false }
+              - { name: summary, label: One-line summary (homepage), widget: string }
+              - { name: description, label: Description (Working Groups page), widget: text }

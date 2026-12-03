@@ -1,0 +1,17 @@
+{{- $a := hugo.Data.action }}
+<aside class="card facts" aria-label="Action facts">
+  <p class="num">Facts</p>
+  <dl>
+    <dt>Code</dt><dd>{{ $a.code }}</dd>
+    <dt>Title</dt><dd>{{ $a.formal_name }}</dd>
+    <dt>Duration</dt><dd>{{ $a.start }} – {{ $a.end }}</dd>
+    <dt>MoU</dt><dd>{{ $a.mou }}</dd>
+    {{- range $a.leadership }}
+    <dt>{{ .role }}</dt><dd>{{ if .email }}<a href="mailto:{{ .email }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</dd>
+    {{- end }}
+    {{- range $a.cost_staff }}
+    <dt>{{ .role }} (COST)</dt><dd>{{ if .email }}<a href="mailto:{{ .email }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</dd>
+    {{- end }}
+  </dl>
+  <p class="small">Source of record: <a href="{{ $a.cost_url }}">cost.eu</a></p>
+</aside>

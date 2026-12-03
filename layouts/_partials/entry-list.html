@@ -1,0 +1,15 @@
+<div class="list">
+  {{- range . }}
+  <article class="card">
+    <p class="num">
+      {{- if eq .Params.entry "event" }}
+        {{- time.Format "2 January 2006" .Params.event_date }}{{ with .Params.location }} · {{ . }}{{ end }}
+      {{- else }}
+        {{- .Date | time.Format "2 January 2006" }}
+      {{- end }}
+    </p>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{- with .Description }}<p class="muted">{{ . }}</p>{{ end }}
+  </article>
+  {{- end }}
+</div>

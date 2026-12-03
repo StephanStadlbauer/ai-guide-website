@@ -1,0 +1,13 @@
+{{- /* Context: dict "long" bool */ -}}
+<div class="grid-3">
+  {{- range hugo.Data.working_groups.groups }}
+  <article class="card" id="wg{{ .number }}">
+    <p class="num">WG{{ .number }} · {{ if and $.long .leader_email }}<a href="mailto:{{ .leader_email }}">{{ .leader }}</a>{{ else }}{{ .leader }}{{ end }}</p>
+    {{- if and $.long .leader_affiliation }}
+    <p class="muted">{{ .leader_affiliation }}</p>
+    {{- end }}
+    <h3>{{ if $.long }}{{ .title }}{{ else }}{{ .short }}{{ end }}</h3>
+    <p class="muted">{{ if $.long }}{{ .description }}{{ else }}{{ .summary }}{{ end }}</p>
+  </article>
+  {{- end }}
+</div>

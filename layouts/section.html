@@ -1,0 +1,32 @@
+{{ define "main" }}
+<div class="wrap">
+  {{- partial "page-hero.html" . }}
+  {{- with .Content }}<section class="prose">{{ . }}</section>{{ end }}
+
+  {{- if eq .Section "events" }}
+    {{- $ev := partial "events.html" .RegularPages }}
+    <section>
+      <h2>Upcoming</h2>
+      {{- with $ev.upcoming }}
+        {{- partial "entry-list.html" . }}
+      {{- else }}
+        <div class="note">{{ $.Params.empty_state }}</div>
+      {{- end }}
+    </section>
+    {{- with $ev.past }}
+    <section>
+      <h2>Past</h2>
+      {{- partial "entry-list.html" . }}
+    </section>
+    {{- end }}
+  {{- else }}
+    <section>
+      {{- with .RegularPages.ByDate.Reverse }}
+        {{- partial "entry-list.html" . }}
+      {{- else }}
+        <div class="note">{{ .Params.empty_state }}</div>
+      {{- end }}
+    </section>
+  {{- end }}
+</div>
+{{ end }}

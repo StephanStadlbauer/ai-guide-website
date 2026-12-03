@@ -1,0 +1,178 @@
+{{ define "main" }}
+{{- $a := site.Params.cost_ack }}
+<div class="wrap">
+  {{- partial "page-hero.html" . }}
+
+  {{- with .Content }}
+  <section class="prose">{{ . }}</section>
+  {{- end }}
+
+  {{/* ---------------------------------------------------------------- Logo */}}
+  <section>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">The mark</p>
+        <h2>One instrument, not a neural halo</h2>
+      </div>
+      <p class="muted">A compass needle inside an open G. Oriented, open, sober.</p>
+    </div>
+    <div class="split">
+      <div class="logo-shelf">
+        <div class="shelf light mark"><img src="{{ "img/mark.svg" | relURL }}" alt="AI-GUIDE mark" width="96" height="96"></div>
+      </div>
+      <div>
+        <p>The working mark is a hand-built SVG. Have a designer finalise it
+        before launch; do not ship a generated raster as the logo.</p>
+        <ul class="prose">
+          <li>Primary lockup: the compass-G in Ink, with the wordmark
+          <strong>AI-GUIDE</strong> and <span class="num">CA25157</span>.</li>
+          <li>Clear space: the height of the needle, all around.</li>
+          <li>Minimum size: 24&nbsp;px for the mark, 120&nbsp;px for the full lockup.</li>
+          <li>Do not put the mark in a circle, hexagon, chip or chat bubble, and do not add a sparkle.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="{{ "img/mark.svg" | relURL }}" download>Download mark (SVG)</a>
+          <a class="btn secondary" href="{{ "img/pattern.svg" | relURL }}" download>Download pattern (SVG)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{/* ------------------------------------------------------------- Colour */}}
+  <section>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Colour</p>
+        <h2>The palette</h2>
+      </div>
+      <p class="muted">Paper and ink first, one teal accent per view. Signal is for deadlines and alerts only.</p>
+    </div>
+    <div class="swatches">
+      {{- $tokens := slice
+        (dict "name" "Ink"        "hex" "#0B1F3A" "cls" "sw-ink"       "use" "Wordmark, headlines, footer")
+        (dict "name" "Paper"      "hex" "#F4F1EA" "cls" "sw-paper"     "use" "Page background")
+        (dict "name" "Card"       "hex" "#FFFCF7" "cls" "sw-card"      "use" "Cards, inputs")
+        (dict "name" "Teal"       "hex" "#1FA6A0" "cls" "sw-teal"      "use" "Links, focus, accent")
+        (dict "name" "Teal deep"  "hex" "#0E6E6A" "cls" "sw-teal-deep" "use" "Readable text on paper")
+        (dict "name" "Signal"     "hex" "#E36A2E" "cls" "sw-signal"    "use" "Deadlines and alerts")
+        (dict "name" "Stone"      "hex" "#5C6570" "cls" "sw-stone"     "use" "Secondary text")
+        (dict "name" "Line"       "hex" "#E4DDD2" "cls" "sw-line"      "use" "Rules, card borders")
+      -}}
+      {{- range $tokens }}
+      <div class="swatch">
+        <span class="chip {{ .cls }}" aria-hidden="true"></span>
+        <p class="num">{{ .name }}</p>
+        <p class="muted">{{ .hex }}<br>{{ .use }}</p>
+      </div>
+      {{- end }}
+    </div>
+    <div class="note">Do not introduce purple gradients or matrix green. EU blue belongs
+    only to the official COST and European Union acknowledgement lockups.</div>
+  </section>
+
+  {{/* --------------------------------------------------------------- Type */}}
+  <section>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Type</p>
+        <h2>Three self-hosted families</h2>
+      </div>
+      <p class="muted">All are SIL Open Font License and served from this site. No external font imports.</p>
+    </div>
+    <div>
+      <div class="type-specimen">
+        <p class="num">Display &amp; wordmark · Newsreader</p>
+        <p class="spec spec-display">Practical guidance for generative AI</p>
+      </div>
+      <div class="type-specimen">
+        <p class="num">UI &amp; body · Source Sans 3</p>
+        <p class="spec spec-body">AI-GUIDE connects universities, research organisations, funders, publishers and policymakers.</p>
+      </div>
+      <div class="type-specimen">
+        <p class="num">Labels &amp; metadata · IBM Plex Mono</p>
+        <p class="spec spec-mono">WG 03 · CA25157 · 2026–2030</p>
+      </div>
+    </div>
+  </section>
+
+  {{/* -------------------------------------------------------- COST and EU */}}
+  <section>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Funding acknowledgement</p>
+        <h2>Official COST and EU logos</h2>
+      </div>
+      <p class="muted">Use the official files. Never redraw, stretch or recolour them.</p>
+    </div>
+    <div class="split">
+      <div class="logo-shelf">
+        <div class="shelf light funding"><img src="{{ $a.logo | relURL }}" alt="{{ $a.alt }}"></div>
+        <div class="shelf light funding"><img src="{{ $a.eu_logo | relURL }}" alt="{{ $a.eu_alt }}"></div>
+      </div>
+      <div>
+        <p>{{ $a.text }}</p>
+        <p class="muted">{{ $a.boilerplate }}</p>
+        <p><a href="{{ $a.url }}">www.cost.eu</a></p>
+        <div class="actions">
+          <a class="btn" href="{{ $a.logo | relURL }}" download>Download COST logo (PNG)</a>
+          <a class="btn secondary" href="{{ $a.eu_logo | relURL }}" download>Download EU emblem (PNG)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{/* --------------------------------------------------------- Downloads */}}
+  <section>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Assets</p>
+        <h2>Downloads</h2>
+      </div>
+      <p class="muted">Official sources for vector originals and guidelines.</p>
+    </div>
+    <div class="assets">
+      <article class="asset">
+        <div class="thumb"><img src="{{ "img/mark.svg" | relURL }}" alt="AI-GUIDE mark"></div>
+        <div>
+          <h3>AI-GUIDE mark</h3>
+          <p class="muted">SVG, transparent. Working version — designer sign-off pending.</p>
+          <p class="links"><a href="{{ "img/mark.svg" | relURL }}" download>mark.svg</a>
+          <a href="{{ "img/pattern.svg" | relURL }}" download>pattern.svg</a></p>
+        </div>
+      </article>
+      <article class="asset">
+        <div class="thumb"><img src="{{ $a.logo | relURL }}" alt="{{ $a.alt }}"></div>
+        <div>
+          <h3>COST logotype</h3>
+          <p class="muted">Official transparent PNG from the COST logo package (2021).</p>
+          <p class="links"><a href="{{ $a.logo | relURL }}" download>cost-logo.png</a>
+          <a href="https://www.cost.eu/uploads/2021/02/COST_logo_newbranding_pack2021.zip">COST logo package (ZIP, 24.2&nbsp;MB)</a></p>
+        </div>
+      </article>
+      <article class="asset">
+        <div class="thumb"><img src="{{ $a.eu_logo | relURL }}" alt="{{ $a.eu_alt }}"></div>
+        <div>
+          <h3>EU emblem — “Funded by the European Union”</h3>
+          <p class="muted">Official horizontal PNG from the Horizon Europe logo package.</p>
+          <p class="links"><a href="{{ $a.eu_logo | relURL }}" download>eu-funded.png</a>
+          <a href="https://www.cost.eu/uploads/2021/11/OneDrive_2021-11-02.zip">Horizon Europe logo package (ZIP)</a></p>
+        </div>
+      </article>
+      <article class="asset">
+        <div class="thumb"><img src="{{ "img/pattern.svg" | relURL }}" alt="AI-GUIDE pattern"></div>
+        <div>
+          <h3>Guidelines &amp; downloads</h3>
+          <p class="muted">Co-branding rules and the official asset packages from COST.</p>
+          <p class="links">
+            <a href="https://www.cost.eu/uploads/2024/10/COST_actions-guidelines_adapted_17_12_2024.pdf">COST acknowledgement guidelines (PDF)</a>
+            <a href="https://www.cost.eu/about/visual-identity/">COST visual identity</a>
+          </p>
+        </div>
+      </article>
+    </div>
+    <div class="note">Questions about COST or EU visual identity? Contact the COST
+    Communications team at <a href="mailto:communications@cost.eu">communications@cost.eu</a>.
+    The acknowledgement text should be confirmed with COST before public launch.</div>
+  </section>
+</div>
+{{ end }}
