@@ -1,0 +1,74 @@
+# Grants of grant period 1 of COST Action CA25157 AI-GUIDE, rendered on /grants/ by
+# layouts/grants/single.html. The Grant Awarding Coordinator regenerates this file from
+# the texts of https://digital-ai-finance.github.io/ai-guide-grants/, so a change made here is overwritten;
+# changes go to the Grant Awarding Coordinator (data/action.yaml).
+updated: "27 November 2026"
+about: "Active members of the AI-GUIDE Working Groups can apply for two grant types. A Short-Term Scientific Mission (STSM) is a research visit to a host institution in another country. A Virtual Mobility grant (VMG) is for online collaboration with AI-GUIDE participants. Some grants are for topics set by a Working Group, and the others are open to any WG topic. Applications are made in e-COST, in three calls in 2027."
+apply_url: "https://e-services.cost.eu/activity/grants/add"
+pdf: "grants/ai-guide-grants-gp1.pdf"
+figures:
+  - {big: "10 STSMs", cap: "research visits, up to EUR 2,000 each"}
+  - {big: "6 VM grants", cap: "online collaboration, up to EUR 500 each"}
+  - {big: "3 calls", cap: "15 January, 15 March, 15 June 2027"}
+  - {big: "31 Oct 2027", cap: "last day of any funded activity"}
+topics:
+  heading: "WG topics for STSM, VM grants in GP1, targeted at active WG members"
+  columns:
+    - band: "STSMs in GP1 · n=10 · EUR 2,000 each"
+      kind: "Short research visits"
+      kind_line: "STSM, at least 10 a year (Short-Term Scientific Missions)"
+      items:
+        - wg: "WG3"
+          text: "Connect an AI agent to allowed data and test who can access what"
+          meta: "Feb–Apr 2027 · WG3 task forces TF2, TF3 · about EUR 2,000"
+          detail: "Access controls for AI agents are set up at two institutions, one of them possibly AITHYRA in Vienna, and tested against attacks such as prompt injection. The outputs are an open-source Safe-Lab reference blueprint and a reproducible adversarial governance benchmark, for the WG3 repository and the Vienna workshop."
+        - wg: "WG6"
+          text: "GenAI fellows help pilot institutions start using GenAI"
+          meta: "from Feb 2027"
+        - wg: "WG3"
+          text: "Use an AI agent on a small research task; a researcher checks the results"
+          meta: "Apr–Jun 2027 · WG3 task forces TF1, TF2 · about EUR 2,000"
+          detail: "Agentic research workflows are run several times and compared with expert results for validity, reproducibility, citations, unnoticed errors, cost and checking time. The outputs are a WG3 scientific validation protocol, a tool-quality rubric and an open benchmark suite, for the Knowledge Hub and WG6 training."
+      plan:
+        - {date: "15 Jan 2027", text: "2x WG3 + 1x WG6 targeted STSMs"}
+        - {date: "15 Mar 2027", text: "3 or 4 open STSMs*"}
+        - {date: "15 Jun 2027", text: "3 or 4 open STSMs*"}
+      notes:
+        - "*targeted if WGs identify needs"
+    - band: "VMG in GP1 · n=6 · EUR 500 each"
+      kind: "Online collaboration"
+      kind_line: "Virtual Mobility Grant, at least 6 a year"
+      items:
+        - wg: "WG4"
+          text: "Build tools for an institution to rate its own GenAI readiness"
+          meta: "from Aug 2027"
+      plan:
+        - {date: "15 Jan 2027", text: "1x open VMG"}
+        - {date: "15 Mar 2027", text: "2x open VMG*"}
+        - {date: "15 Jun 2027", text: "1x WG4 targeted + 1x open VMG*"}
+      notes:
+        - "*targeted if WGs identify needs"
+        - "The WG1 grant follows after the WG1 kick-off."
+calls:
+  - {deadline: "15 January 2027", decision: "12 February 2027"}
+  - {deadline: "15 March 2027", decision: "16 April 2027"}
+  - {deadline: "15 June 2027", decision: "16 July 2027"}
+calls_note: "Activities start after the decision and end by 31 October 2027. The report is due within 30 days of the end of the activity, by 15 November 2027 at the latest."
+steps:
+  - {title: "Profile", text: "Update your [e-COST profile](https://e-services.cost.eu) and [join the AI-GUIDE Working Group](https://e-services.cost.eu/action/CA25157/working-groups/apply) of your topic."}
+  - {title: "Application", text: "In e-COST, choose [Apply for a Grant](https://e-services.cost.eu/activity/grants/add), then CA25157 and the grant type. For a targeted grant, name the WG topic in the title."}
+  - {title: "Documents", text: "Upload the COST application template for [STSM](https://www.cost.eu/STSM_GrantApplication) or [VM](https://www.cost.eu/VM_GrantApplication). For an STSM, add the host’s confirmation."}
+  - {title: "Submission", text: "By 23:59 Brussels time on the call date."}
+  - {title: "Selection", text: "The evaluation committee evaluates the applications, and the decision is recorded in e-COST."}
+  - {title: "Grant letter", text: "From the Grant Holder, Fundació Centre de Regulació Genòmica, Barcelona."}
+  - {title: "Activity", text: "Visit or online collaboration, after the decision and ending by 31 October 2027."}
+  - {title: "Report, payment", text: "Report within 30 days of the end of the activity on the COST template for [STSM](https://www.cost.eu/STSM_report_template) or [VM](https://www.cost.eu/VM_Report), with the DOI of an AI-GUIDE output and the COST acknowledgement. The grant is paid after the report is approved."}
+advance: "STSM grantees may ask the Grant Holder for up to 50 % of the grant in advance."
+who:
+  - "Active members of AI-GUIDE Working Groups. A targeted grant is for members of the WG that set the topic. For an open grant, an application to join a WG made with the grant application also counts."
+  - "Affiliation in a COST Full or Cooperating Member or a Near Neighbour Country, or in a European RTD Organisation."
+  - "STSM. A visit to a host institution in another country than the affiliation. Hosts in Russia are excluded under EU Council Decision (CFSP) 2022/52."
+  - "Virtual Mobility. Online collaboration with AI-GUIDE participants. Tasks of AI-GUIDE leadership positions are excluded."
+  - "One person’s grants do not overlap in time. The request is at most EUR 2,000 for an STSM and EUR 500 for a VM grant."
+content_q: "Questions on the content of a topic go to the leader or co-leader of the respective Working Group."
+gac_q: "Questions on applying, eligibility and e-COST go to the Grant Awarding Coordinator"

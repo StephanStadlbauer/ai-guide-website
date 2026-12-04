@@ -216,8 +216,21 @@ footer.site .meta { color: #A9B2BD; margin-bottom: 10px; }
 .spec-body { font-size: 19px; }
 .spec-mono { font-family: var(--mono); font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; }
 
+/* Grants page */
+.figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-top: 24px; }
+.figure-n { font-family: var(--serif); font-size: 30px; line-height: 1.1; margin: 0 0 6px; }
+.topic { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+.detail { font-size: 16px; margin: 0; }
+.plan { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 14px; font-size: 16px; }
+.plan dt { color: var(--stone); }
+.plan dd { margin: 0; }
+.note .small { margin-top: 4px; }
+.after-grid { margin-top: 16px; }
+.mail { overflow-wrap: anywhere; }
+.section-head + .prose { margin-top: 0; }
+
 @media (max-width: 1024px) {
-  .swatches { grid-template-columns: repeat(2, 1fr); }
+  .swatches, .figures { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 860px) {

@@ -36,6 +36,10 @@ enableRobotsTXT = true
     pageRef = "/working-groups"
     weight = 20
   [[menus.main]]
+    name = "Grants"
+    pageRef = "/grants"
+    weight = 25
+  [[menus.main]]
     name = "Events"
     pageRef = "/events"
     weight = 30
